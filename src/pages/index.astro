@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/common/SectionHeading.astro';
+import SiteHeader from '../components/common/SiteHeader.astro';
+import ProductCard from '../components/umkm/ProductCard.astro';
+import DestinationCard from '../components/wisata/DestinationCard.astro';
+import PotensiMap from '../components/peta/PotensiMap.astro';
+import umkm from '../data/umkm.json';
+import wisata from '../data/wisata.json';
+import siteConfig from '../data/siteConfig.json';
+---
+
+<BaseLayout title={siteConfig.namaSitus} description={siteConfig.deskripsi}>
+  <SiteHeader />
+  <main>
+    <section class="hero bg-page text-ink" id="beranda">
+      <div class="hero__content">
+        <span class="eyebrow">KKN Tematik ITERA · Kawasan Gunung Betung</span>
+        <h1>Temukan cerita <span>Sumber Agung.</span></h1>
+        <p class="hero__description">
+          Ruang bersama untuk mengenal produk lokal, menjelajah potensi wisata, dan merangkai cerita kawasan
+          Sumber Agung, Kemiling.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#umkm">Jelajahi potensi <span aria-hidden="true">↓</span></a>
+          <a class="button button--outline" href="#peta">Lihat peta kawasan</a>
+        </div>
+        <span class="hero__note">{siteConfig.identitasWilayah}</span>
+      </div>
+      <div class="hero__ornament" aria-hidden="true">
+        <div class="hero__badge"><strong>3</strong><span>arah potensi untuk dikembangkan</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="umkm">
+      <SectionHeading
+        eyebrow="Cerita dari kebun dan dapur"
+        title="Produk lokal, langsung dari Sumber Agung."
+        description="Katalog awal produk UMKM sebagai bahan diskusi identitas, kemasan, dan alur informasi. Harga dan stok bersifat indikatif."
+      />
+      <div class="cards-grid">
+        {umkm.map((product) => <ProductCard product={product} />)}
+      </div>
+    </section>
+
+    <section class="section section--muted" id="wisata">
+      <SectionHeading
+        eyebrow="Jelajah Gunung Betung"
+        title="Ruang untuk bertualang dengan bijak."
+        description="Rancangan awal informasi kunjungan dengan penekanan pada keselamatan, akses, dan verifikasi bersama pengelola."
+      />
+      <div class="cards-grid cards-grid--destinations">
+        {wisata.map((destination) => <DestinationCard destination={destination} />)}
+      </div>
+    </section>
+
+    <section class="section" id="peta">
+      <div class="map-layout">
+        <div class="map-copy">
+          <SectionHeading
+            eyebrow="Pemetaan potensi"
+            title="Satu peta, banyak perspektif."
+            description="Peta interaktif ini menunjukkan contoh alur kerja pemetaan, bukan data lokasi terverifikasi."
+          />
+          <ul>
+            <li>Tandai titik UMKM dan simpul kunjungan</li>
+            <li>Diskusikan akses serta konektivitas kawasan</li>
+            <li>Ganti geometri contoh setelah survei dan validasi</li>
+          </ul>
+        </div>
+        <PotensiMap />
+      </div>
+    </section>
+
+    <section class="section section--muted" id="tentang">
+      <div class="about-section">
+        <SectionHeading
+          eyebrow="Prototipe lintas divisi"
+          title="Dibangun bersama, divalidasi di lapangan."
+          description="Kerangka ini menjadi titik temu kerja informasi, bahasa visual, dan pemahaman ruang."
+        />
+        <div class="about-panel" id="kontak">
+          <h3>{siteConfig.identitasWilayah}</h3>
+          <p>
+            Semua nama kontak, harga, jarak, jam, fasilitas, titik peta, dan status pada halaman ini adalah
+            <strong>[DATA CONTOH]</strong>. Identitas administratif, izin, kondisi akses, dan keselamatan perlu dikonfirmasi
+            bersama warga serta pengelola sebelum dipublikasikan.
+          </p>
+          <div class="division-list" aria-label="Ruang diskusi divisi">
+            <span><strong>IF</strong>Alur data & peta</span>
+            <span><strong>DKV</strong>Identitas & visual</span>
+            <span><strong>PWK</strong>Ruang & akses</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <span><strong>{siteConfig.namaSitus}</strong> · Prototipe KKN Tematik ITERA</span>
+    <span>{siteConfig.dataStatus}</span>
+  </footer>
+</BaseLayout>

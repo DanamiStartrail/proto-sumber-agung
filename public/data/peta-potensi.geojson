@@ -1,0 +1,38 @@
+{
+  "type": "FeatureCollection",
+  "name": "peta-potensi-sumber-agung-contoh",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "[DATA CONTOH] Area diskusi potensi Sumber Agung",
+        "category": "Area indikatif",
+        "note": "[DATA CONTOH] Geometri ilustratif untuk menguji tampilan peta; bukan batas administrasi atau batas kawasan resmi."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [105.138, -5.425],
+            [105.158, -5.425],
+            [105.158, -5.410],
+            [105.138, -5.410],
+            [105.138, -5.425]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "[DATA CONTOH] Titik diskusi produk lokal",
+        "category": "UMKM",
+        "note": "[DATA CONTOH] Titik hanya ilustrasi, bukan alamat pelaku usaha."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [105.147, -5.418]
+      }
+    }
+  ]
+}

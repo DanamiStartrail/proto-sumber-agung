@@ -1,0 +1,112 @@
+<aside class="theme-bar" aria-label="Mode Diskusi Visual">
+  <div class="theme-bar__heading">
+    <span class="theme-bar__eyebrow">Mode Diskusi Visual</span>
+    <span class="theme-bar__hint">Pilih arah visual untuk dibahas bersama</span>
+  </div>
+  <div class="theme-bar__choices" role="group" aria-label="Preset tema">
+    <button class="theme-choice" type="button" data-theme-choice="minimalis" aria-pressed="true">
+      Minimalis
+    </button>
+    <button class="theme-choice" type="button" data-theme-choice="alam" aria-pressed="false">
+      Alam
+    </button>
+    <button class="theme-choice" type="button" data-theme-choice="kopi" aria-pressed="false">
+      Kopi
+    </button>
+  </div>
+  <button
+    class="theme-bar__colors-button"
+    type="button"
+    aria-expanded="false"
+    aria-controls="active-theme-colors"
+    data-colors-toggle
+  >
+    Lihat Kode Warna
+  </button>
+  <div class="theme-colors" id="active-theme-colors" hidden data-theme-colors></div>
+</aside>
+
+<script>
+  const themeChoices = document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]');
+  const colorsToggle = document.querySelector<HTMLButtonElement>('[data-colors-toggle]');
+  const colorsPanel = document.querySelector<HTMLDivElement>('[data-theme-colors]');
+  const themeNames = ['minimalis', 'alam', 'kopi'] as const;
+  type ThemeName = (typeof themeNames)[number];
+
+  const themeDetails: Record<ThemeName, { label: string; colors: [string, string, string, string, string] }> = {
+    minimalis: {
+      label: 'Netral Minimalis',
+      colors: ['#FFFFFF', '#F8FAFC', '#0F172A', '#1E293B', '#475569'],
+    },
+    alam: {
+      label: 'Alam Gunung Betung',
+      colors: ['#FAF8F5', '#FFFFFF', '#1C2520', '#1B4332', '#D97706'],
+    },
+    kopi: {
+      label: 'Hangat Kopi & UMKM',
+      colors: ['#FDF8F3', '#FFFFFF', '#2C1E16', '#6F4E37', '#B45309'],
+    },
+  };
+
+  const applyTheme = (theme: ThemeName) => {
+    document.documentElement.dataset.theme = theme;
+    themeChoices.forEach((choice) => {
+      choice.setAttribute('aria-pressed', String(choice.dataset.themeChoice === theme));
+    });
+
+    if (colorsPanel) {
+      const details = themeDetails[theme];
+      const entries = [
+        ['Latar', details.colors[0]],
+        ['Permukaan', details.colors[1]],
+        ['Teks', details.colors[2]],
+        ['Primer', details.colors[3]],
+        ['Aksen', details.colors[4]],
+      ];
+      colorsPanel.replaceChildren();
+
+      const title = document.createElement('strong');
+      title.textContent = details.label;
+      colorsPanel.append(title);
+
+      const list = document.createElement('ul');
+      entries.forEach(([label, hex]) => {
+        const item = document.createElement('li');
+        const swatch = document.createElement('span');
+        swatch.className = 'theme-colors__swatch';
+        swatch.style.backgroundColor = hex;
+        swatch.setAttribute('aria-hidden', 'true');
+        const name = document.createElement('span');
+        name.textContent = label;
+        const value = document.createElement('code');
+        value.textContent = hex;
+        item.append(swatch, name, value);
+        list.append(item);
+      });
+      colorsPanel.append(list);
+    }
+
+    try {
+      localStorage.setItem('sumber-agung-theme', theme);
+    } catch (error) {
+      console.warn('Preferensi tema tidak dapat disimpan di perangkat ini.', error);
+    }
+  };
+
+  const initialTheme = themeNames.find((theme) => theme === document.documentElement.dataset.theme) ?? 'minimalis';
+  applyTheme(initialTheme);
+
+  themeChoices.forEach((choice) => {
+    choice.addEventListener('click', () => {
+      const selectedTheme = themeNames.find((theme) => theme === choice.dataset.themeChoice);
+      if (selectedTheme) applyTheme(selectedTheme);
+    });
+  });
+
+  colorsToggle?.addEventListener('click', () => {
+    if (!colorsPanel) return;
+    const expanded = colorsToggle.getAttribute('aria-expanded') === 'true';
+    colorsToggle.setAttribute('aria-expanded', String(!expanded));
+    colorsPanel.hidden = expanded;
+  });
+</script>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title description">
+  <title id="title">Slot Foto Wisata (4:3)</title>
+  <desc id="description">Placeholder lokal dengan ilustrasi bukit, pohon, dan matahari untuk foto wisata.</desc>
+  <rect width="800" height="600" fill="#F1F5F9"/>
+  <circle cx="630" cy="145" r="54" fill="#FDE68A"/>
+  <path d="m65 421 208-213 187 213H65Z" fill="#CBD5E1"/>
+  <path d="m297 421 194-260 244 260H297Z" fill="#94A3B8"/>
+  <path d="m104 421 72-114 76 114H104Zm439 0 69-115 70 115H543Z" fill="#64748B"/>
+  <path d="M0 421c129-39 210 31 337-3s245-54 463 7v175H0V421Z" fill="#E2E8F0"/>
+  <text x="400" y="510" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="28" font-weight="700">Slot Foto Wisata</text>
+  <text x="400" y="550" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-size="22">4:3 · Placeholder lokal</text>
+</svg>

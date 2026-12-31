@@ -1,0 +1,88 @@
+---
+import 'leaflet/dist/leaflet.css';
+---
+
+<div class="map-frame">
+  <div
+    class="potential-map"
+    id="potential-map"
+    role="region"
+    aria-label="Peta interaktif contoh potensi Sumber Agung"
+  ></div>
+  <p class="map-status" role="status" data-map-status>
+    Memuat peta contoh. Titik dan area bukan batas resmi.
+  </p>
+</div>
+
+<script>
+  import L from 'leaflet';
+
+  interface PotentialProperties {
+    name: string;
+    category: string;
+    note: string;
+  }
+
+  const mapElement = document.querySelector<HTMLDivElement>('#potential-map');
+  const mapStatus = document.querySelector<HTMLParagraphElement>('[data-map-status]');
+
+  if (mapElement && mapStatus) {
+    const map = L.map(mapElement, { scrollWheelZoom: false });
+    const primaryColor = getComputedStyle(document.documentElement)
+      .getPropertyValue('--theme-primary')
+      .trim();
+    const accentColor = getComputedStyle(document.documentElement)
+      .getPropertyValue('--theme-accent')
+      .trim();
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19,
+    }).addTo(map);
+
+    try {
+      const response = await fetch('/data/peta-potensi.geojson');
+      if (!response.ok) throw new Error(`Peta contoh gagal dimuat (${response.status}).`);
+
+      const geojson = (await response.json()) as GeoJSON.FeatureCollection<
+        GeoJSON.Geometry,
+        PotentialProperties
+      >;
+      const featureLayer = L.geoJSON(geojson, {
+        style: {
+          color: primaryColor,
+          fillColor: accentColor,
+          fillOpacity: 0.22,
+          weight: 2,
+        },
+        pointToLayer: (_feature, latlng) =>
+          L.circleMarker(latlng, {
+            radius: 8,
+            color: '#FFFFFF',
+            weight: 2,
+            fillColor: primaryColor,
+            fillOpacity: 1,
+          }),
+        onEachFeature: (feature, layer) => {
+          const popup = document.createElement('div');
+          const name = document.createElement('strong');
+          name.textContent = feature.properties?.name ?? 'Potensi contoh';
+          const note = document.createElement('p');
+          note.textContent = feature.properties?.note ?? '[DATA CONTOH] Lokasi perlu verifikasi.';
+          popup.append(name, note);
+          layer.bindPopup(popup);
+        },
+      }).addTo(map);
+
+      if (featureLayer.getBounds().isValid()) {
+        map.fitBounds(featureLayer.getBounds(), { padding: [24, 24], maxZoom: 13 });
+      } else {
+        map.setView([-5.42, 105.15], 12);
+      }
+      mapStatus.textContent = '[DATA CONTOH] Titik dan area pada peta belum diverifikasi dan bukan batas resmi.';
+    } catch (error) {
+      console.error('Peta potensi tidak dapat ditampilkan.', error);
+      mapStatus.textContent = 'Peta contoh belum dapat ditampilkan. Silakan coba lagi nanti.';
+    }
+  }
+</script>

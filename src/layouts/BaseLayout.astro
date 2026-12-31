@@ -1,0 +1,48 @@
+---
+import ThemeDiscussionBar from '../components/common/ThemeDiscussionBar.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Sumber Agung — Jelajah Potensi',
+  description = 'Prototipe direktori UMKM, wisata, dan potensi kawasan Sumber Agung, Kemiling, Bandar Lampung.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="id" data-theme="minimalis">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      const availableThemes = new Set(['minimalis', 'alam', 'kopi']);
+
+      try {
+        const savedTheme = localStorage.getItem('sumber-agung-theme');
+        if (savedTheme && availableThemes.has(savedTheme)) {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {
+        console.warn('Preferensi tema lokal tidak dapat dibaca.', error);
+      }
+    </script>
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+    <ThemeDiscussionBar />
+  </body>
+</html>

@@ -1,0 +1,21 @@
+---
+const links = [
+  { href: '#umkm', label: 'UMKM' },
+  { href: '#wisata', label: 'Wisata' },
+  { href: '#peta', label: 'Peta Potensi' },
+];
+---
+
+<header class="site-header">
+  <a class="brand" href="#beranda" aria-label="Sumber Agung, kembali ke beranda">
+    <span class="brand__mark" aria-hidden="true">SA</span>
+    <span class="brand__text">
+      <strong>Sumber Agung</strong>
+      <small>Kemiling · Bandar Lampung</small>
+    </span>
+  </a>
+  <nav class="site-nav" aria-label="Navigasi utama">
+    {links.map((link) => <a href={link.href}>{link.label}</a>)}
+  </nav>
+  <a class="header-cta" href="#tentang">Tentang prototipe <span aria-hidden="true">↗</span></a>
+</header>

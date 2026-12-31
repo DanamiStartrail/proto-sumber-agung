@@ -1,0 +1,53 @@
+---
+import PlaceholderImage from '../common/PlaceholderImage.astro';
+
+interface Props {
+  destination: {
+    slug: string;
+    nama: string;
+    kategori: string;
+    tarifIndikatif: number;
+    jamBuka: string;
+    deskripsi: string;
+    fasilitas: string[];
+    jarakDariKota: string;
+    estimasiWaktu: string;
+    kondisiJalan: string;
+    aksesKendaraan: string;
+    tingkatKesulitan: string;
+    catatanKeselamatan: string;
+    kontakWa: string;
+    linkMaps: string;
+    statusVerifikasi: string;
+    tanggalVerifikasi: string;
+    gambar: string;
+  };
+}
+
+const { destination } = Astro.props;
+const formattedPrice = destination.tarifIndikatif === 0
+  ? 'Tarif belum ditetapkan'
+  : `Mulai ${new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(destination.tarifIndikatif)}`;
+---
+
+<article class="destination-card">
+  <a class="destination-card__image-link" href={destination.linkMaps} target="_blank" rel="noreferrer">
+    <PlaceholderImage src={destination.gambar} alt={`Slot Foto Wisata (4:3) — ${destination.nama}`} />
+    <span class="sample-tag">[DATA CONTOH]</span>
+  </a>
+  <div class="destination-card__body">
+    <div class="card-meta"><span>{destination.kategori}</span><span>{destination.jarakDariKota} dari pusat kota</span></div>
+    <h3>{destination.nama}</h3>
+    <p>{destination.deskripsi}</p>
+    <div class="destination-card__details">
+      <span><strong>Waktu</strong>{destination.estimasiWaktu}</span>
+      <span><strong>Akses</strong>{destination.aksesKendaraan}</span>
+      <span><strong>Kesulitan</strong>{destination.tingkatKesulitan}</span>
+    </div>
+    <div class="destination-card__footer">
+      <strong>{formattedPrice}</strong>
+      <a href={destination.linkMaps} target="_blank" rel="noreferrer">Buka peta <span aria-hidden="true">↗</span></a>
+    </div>
+    <small class="verification-note">{destination.statusVerifikasi} · {destination.tanggalVerifikasi}</small>
+  </div>
+</article>
