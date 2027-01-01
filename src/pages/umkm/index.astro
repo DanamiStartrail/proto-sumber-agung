@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/umkm/ProductCard.astro';
+import umkm from '../../data/umkm.json';
+---
+
+<BaseLayout title="Katalog Produk UMKM | Jelajah Sumber Agung">
+  <section class="page-shell">
+    <header class="page-intro">
+      <p class="page-eyebrow">Produk warga · Sumber Agung</p>
+      <h1>Etalase produk lokal</h1>
+      <p>Kenali produk dari kebun dan usaha warga. Harga dan stok adalah perkiraan untuk diskusi; hubungi penjual untuk menanyakan informasi terbaru.</p>
+      <aside class="proker-note" id="panduan-dkv">
+        <h2>Panduan Diskusi Proker 1 (DKV &amp; IF)</h2>
+        <p>Siapkan minimal 3 desain kemasan digital, foto produk ukuran 1:1, dan persetujuan pelaku usaha untuk data serta foto sebelum dipublikasikan.</p>
+      </aside>
+    </header>
+
+    <div class="catalog-tools">
+      <div class="catalog-search">
+        <label for="product-search">Cari nama produk atau usaha</label>
+        <input id="product-search" type="search" placeholder="Contoh: kopi, KWT..." autocomplete="off" data-search />
+      </div>
+      <div class="filter-chips" role="group" aria-label="Saring produk menurut kategori">
+        {['Semua', 'Kopi', 'Kemiri', 'Gula Aren', 'KWT'].map((category, index) => (
+          <button
+            class="filter-chip"
+            type="button"
+            data-filter={category}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <p class="catalog-result" aria-live="polite" data-result-count>{umkm.length} produk ditemukan</p>
+    <div class="product-grid" data-product-grid>
+      {umkm.map((product) => <ProductCard product={product} />)}
+    </div>
+    <div class="empty-state" data-empty-state hidden>
+      <h2>Produk belum ditemukan</h2>
+      <p>Coba kata lain atau pilih kategori “Semua”.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const search = document.querySelector<HTMLInputElement>('[data-search]');
+  const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-product-card]');
+  const emptyState = document.querySelector<HTMLElement>('[data-empty-state]');
+  const resultCount = document.querySelector<HTMLElement>('[data-result-count]');
+  let selectedCategory = 'Semua';
+
+  const updateResults = () => {
+    const query = search?.value.trim().toLocaleLowerCase('id') ?? '';
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const cardCategory = card.dataset.category ?? '';
+      const text = card.textContent?.toLocaleLowerCase('id') ?? '';
+      const matchesCategory = selectedCategory === 'Semua' || cardCategory === selectedCategory;
+      const matchesQuery = query.length === 0 || text.includes(query);
+      const isVisible = matchesCategory && matchesQuery;
+      card.hidden = !isVisible;
+      if (isVisible) visibleCount += 1;
+    });
+
+    if (emptyState) emptyState.hidden = visibleCount > 0;
+    if (resultCount) resultCount.textContent = `${visibleCount} produk ditemukan`;
+  };
+
+  search?.addEventListener('input', updateResults);
+  filters.forEach((filter) => {
+    filter.addEventListener('click', () => {
+      selectedCategory = filter.dataset.filter ?? 'Semua';
+      filters.forEach((item) => item.setAttribute('aria-pressed', String(item === filter)));
+      updateResults();
+    });
+  });
+</script>

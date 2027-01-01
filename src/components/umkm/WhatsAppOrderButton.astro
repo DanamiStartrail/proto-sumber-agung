@@ -1,0 +1,21 @@
+---
+interface Props {
+  nomorWa: string;
+  namaProduk: string;
+  namaUmkm: string;
+  label?: string;
+  class?: string;
+}
+
+const { nomorWa, namaProduk, namaUmkm, label = 'Tanya via WhatsApp', class: className = '' } = Astro.props;
+const pesan = `Halo, saya tertarik dengan produk ${namaProduk} dari ${namaUmkm} yang saya lihat di website Sumber Agung. Apakah produk ini masih tersedia?`;
+const nomorBersih = nomorWa.replace(/\D/g, '');
+const tautan = `https://wa.me/${nomorBersih}?text=${encodeURIComponent(pesan)}`;
+---
+
+<a class:list={['whatsapp-button', className]} href={tautan} target="_blank" rel="noopener noreferrer">
+  <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+    <path d="M12.04 2a9.9 9.9 0 0 0-8.47 15.03L2 22l5.12-1.34A9.93 9.93 0 1 0 12.04 2Zm0 18.18a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.04.8.82-2.96-.2-.3a8.24 8.24 0 1 1 6.9 3.78Zm4.52-6.17c-.25-.13-1.47-.72-1.7-.8-.23-.08-.4-.12-.57.13-.17.25-.65.8-.8.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-.1-.74-.66-1.23-1.48-1.37-1.73-.15-.25-.02-.38.11-.5.11-.1.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.61c.13.17 1.76 2.69 4.26 3.77.6.26 1.06.41 1.42.53.6.19 1.15.16 1.59.1.49-.08 1.47-.6 1.68-1.19.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.3Z"/>
+  </svg>
+  <span>{label}</span>
+</a>

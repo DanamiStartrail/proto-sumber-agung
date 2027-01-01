@@ -1,0 +1,63 @@
+---
+import siteConfig from '../data/siteConfig.json';
+import ThemeDiscussionBar from '../components/common/ThemeDiscussionBar.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  productDetail?: boolean;
+}
+
+const {
+  title = siteConfig.namaSitus,
+  description = siteConfig.deskripsi,
+  productDetail = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="id" data-theme="minimalis">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('sumber-agung-theme');
+        if (theme === 'minimalis' || theme === 'alam' || theme === 'kopi') {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch (error) {
+        console.warn('Pilihan tema lokal tidak dapat dibaca.', error);
+      }
+    </script>
+    <title>{title}</title>
+  </head>
+  <body data-product-detail={productDetail ? 'true' : undefined}>
+    <div class="prototype-banner">[DATA CONTOH] Prototipe katalog UMKM · Mohon konfirmasi informasi kepada pelaku usaha.</div>
+    <header class="site-header">
+      <a class="site-brand" href="/" aria-label={`${siteConfig.namaSitus} — beranda`}>
+        <span class="site-brand__mark" aria-hidden="true">SA</span>
+        <span><strong>{siteConfig.namaSitus}</strong><small>Kemiling · Bandar Lampung</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <a href="/">Beranda</a>
+        <a href="/umkm" aria-current={Astro.url.pathname.startsWith('/umkm') ? 'page' : undefined}>Produk UMKM</a>
+      </nav>
+    </header>
+    <main id="konten-utama">
+      <slot />
+    </main>
+    <ThemeDiscussionBar />
+    <footer class="site-footer">
+      <strong>{siteConfig.namaSitus}</strong>
+      <p>Informasi produk adalah contoh diskusi dan perlu disetujui pelaku usaha sebelum dipublikasikan.</p>
+    </footer>
+  </body>
+</html>

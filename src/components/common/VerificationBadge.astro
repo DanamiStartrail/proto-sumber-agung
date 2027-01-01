@@ -1,0 +1,14 @@
+---
+interface Props {
+  status: 'Terverifikasi' | 'Perlu Konfirmasi' | 'Data Contoh';
+}
+
+const { status } = Astro.props;
+const statusClass = {
+  Terverifikasi: 'verification-badge--verified',
+  'Perlu Konfirmasi': 'verification-badge--pending',
+  'Data Contoh': 'verification-badge--sample',
+}[status];
+---
+
+<span class:list={['verification-badge', statusClass]}>{status}</span>

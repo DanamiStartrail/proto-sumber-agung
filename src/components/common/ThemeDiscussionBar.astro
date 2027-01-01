@@ -1,0 +1,33 @@
+<aside class="theme-bar" aria-label="Mode Diskusi Visual">
+  <span class="theme-bar__label">Mode visual</span>
+  <div class="theme-bar__choices" role="group" aria-label="Pilih tema warna">
+    <button type="button" data-theme-choice="minimalis" aria-pressed="true">Netral</button>
+    <button type="button" data-theme-choice="alam" aria-pressed="false">Alam</button>
+    <button type="button" data-theme-choice="kopi" aria-pressed="false">Kopi</button>
+  </div>
+</aside>
+
+<script>
+  const choices = document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]');
+  const validThemes = ['minimalis', 'alam', 'kopi'] as const;
+  type Theme = (typeof validThemes)[number];
+
+  const applyTheme = (theme: Theme) => {
+    document.documentElement.dataset.theme = theme;
+    choices.forEach((choice) => {
+      choice.setAttribute('aria-pressed', String(choice.dataset.themeChoice === theme));
+    });
+    try {
+      localStorage.setItem('sumber-agung-theme', theme);
+    } catch (error) {
+      console.warn('Pilihan tema tidak dapat disimpan di perangkat ini.', error);
+    }
+  };
+
+  choices.forEach((choice) => {
+    choice.addEventListener('click', () => {
+      const selected = validThemes.find((theme) => theme === choice.dataset.themeChoice);
+      if (selected) applyTheme(selected);
+    });
+  });
+</script>

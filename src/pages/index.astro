@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/umkm/ProductCard.astro';
+import umkm from '../data/umkm.json';
+
+const unggulan = umkm.slice(0, 3);
+---
+
+<BaseLayout title="Produk Lokal Sumber Agung">
+  <div class="page-shell">
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="page-eyebrow">KKN Tematik ITERA · Program Kerja Pokok 1</p>
+        <h1>Rasa dan karya dari Sumber Agung.</h1>
+        <p>Kenali produk lokal dan cerita para pelakunya. Data di etalase ini masih contoh, jadi tanyakan langsung soal stok dan harga.</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="/umkm">Lihat Produk UMKM</a>
+          <a class="button button--secondary" href="/umkm#panduan-dkv">Panduan foto &amp; kemasan</a>
+        </div>
+      </div>
+      <div class="hero__image-wrap">
+        <img
+          class="hero__image"
+          src="/images/placeholder-wisata.svg"
+          alt="Slot foto lanskap Gunung Betung untuk halaman produk lokal"
+          width="1600"
+          height="900"
+        />
+      </div>
+    </section>
+  </div>
+
+  <section class="content-section content-section--soft">
+    <div class="page-shell">
+      <div class="section-heading">
+        <p class="page-eyebrow">Hasil kebun &amp; olahan warga</p>
+        <h2>Produk UMKM lokal</h2>
+        <p>Lihat contoh katalog, baca keterangan produk, lalu hubungi pelaku usaha langsung lewat WhatsApp.</p>
+      </div>
+      <div class="product-grid">
+        {unggulan.map((product) => <ProductCard product={product} />)}
+      </div>
+      <p><a class="button button--primary" href="/umkm">Lihat semua produk</a></p>
+    </div>
+  </section>
+</BaseLayout>

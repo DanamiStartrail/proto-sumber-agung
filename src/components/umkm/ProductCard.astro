@@ -1,0 +1,50 @@
+---
+import VerificationBadge from '../common/VerificationBadge.astro';
+
+interface Props {
+  product: {
+    slug: string;
+    nama: string;
+    kategori: string;
+    namaUmkm: string;
+    hargaIndikatif: number;
+    ukuran: string;
+    statusStok: string;
+    deskripsiSingkat: string;
+    statusVerifikasi: 'Terverifikasi' | 'Perlu Konfirmasi' | 'Data Contoh';
+    gambar: string;
+  };
+}
+
+const { product } = Astro.props;
+const harga = new Intl.NumberFormat('id-ID', {
+  style: 'currency',
+  currency: 'IDR',
+  maximumFractionDigits: 0,
+}).format(product.hargaIndikatif);
+---
+
+<article class="product-card" data-product-card data-category={product.kategori}>
+  <a class="product-card__image-link" href={`/umkm/${product.slug}`} aria-label={`Lihat ${product.nama}`}>
+    <img
+      class="product-card__image"
+      src={product.gambar}
+      alt={`Slot Foto Kemasan DKV 1:1 — ${product.nama}`}
+      loading="lazy"
+      width="640"
+      height="640"
+    />
+    <span class="category-badge">{product.kategori}</span>
+  </a>
+  <div class="product-card__body">
+    <div class="product-card__status"><VerificationBadge status={product.statusVerifikasi} /></div>
+    <h2><a href={`/umkm/${product.slug}`}>{product.nama}</a></h2>
+    <p class="product-card__seller">{product.namaUmkm}</p>
+    <p class="product-card__description">{product.deskripsiSingkat}</p>
+    <div class="product-card__price-row">
+      <strong>{harga}</strong>
+      <span>{product.statusStok}</span>
+    </div>
+    <a class="product-card__detail-link" href={`/umkm/${product.slug}`}>Lihat produk <span aria-hidden="true">→</span></a>
+  </div>
+</article>

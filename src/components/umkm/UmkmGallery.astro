@@ -1,0 +1,71 @@
+---
+interface Props {
+  namaProduk: string;
+  gambar: string;
+}
+
+const { namaProduk, gambar } = Astro.props;
+---
+
+<section class="umkm-gallery" data-gallery>
+  <div class="umkm-gallery__stage">
+    <img
+      class="umkm-gallery__image"
+      src={gambar}
+      alt={`Slot Foto Produk Asli 1:1 — ${namaProduk}`}
+      data-gallery-image
+      width="640"
+      height="640"
+    />
+    <span class="umkm-gallery__stage-label" data-gallery-label>Foto Produk Asli · contoh</span>
+  </div>
+  <div class="umkm-gallery__tabs" role="tablist" aria-label="Pilih tampilan foto produk">
+    <button
+      class="umkm-gallery__tab is-active"
+      type="button"
+      role="tab"
+      aria-selected="true"
+      data-gallery-tab
+      data-label="Foto Produk Asli · contoh"
+      data-alt={`Slot Foto Produk Asli 1:1 — ${namaProduk}`}
+      data-src={gambar}
+    >
+      <img src={gambar} alt="" width="56" height="56" />
+      <span>Foto Produk Asli</span>
+    </button>
+    <button
+      class="umkm-gallery__tab"
+      type="button"
+      role="tab"
+      aria-selected="false"
+      data-gallery-tab
+      data-label="Mockup Kemasan Baru (DKV) · contoh"
+      data-alt={`Slot Mockup Kemasan Baru DKV 1:1 — ${namaProduk}`}
+      data-src="/images/placeholder-mockup-dkv.svg"
+    >
+      <img src="/images/placeholder-mockup-dkv.svg" alt="" width="56" height="56" />
+      <span>Mockup Kemasan Baru (DKV)</span>
+    </button>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
+    const image = gallery.querySelector<HTMLImageElement>('[data-gallery-image]');
+    const label = gallery.querySelector<HTMLElement>('[data-gallery-label]');
+    const tabs = gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-tab]');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((item) => {
+          const selected = item === tab;
+          item.classList.toggle('is-active', selected);
+          item.setAttribute('aria-selected', String(selected));
+        });
+        if (label) label.textContent = tab.dataset.label ?? '';
+        if (image) image.alt = tab.dataset.alt ?? '';
+        if (image && tab.dataset.src) image.src = tab.dataset.src;
+      });
+    });
+  });
+</script>

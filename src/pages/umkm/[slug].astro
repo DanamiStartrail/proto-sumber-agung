@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VerificationBadge from '../../components/common/VerificationBadge.astro';
+import ProductCard from '../../components/umkm/ProductCard.astro';
+import UmkmGallery from '../../components/umkm/UmkmGallery.astro';
+import WhatsAppOrderButton from '../../components/umkm/WhatsAppOrderButton.astro';
+import umkm from '../../data/umkm.json';
+
+export function getStaticPaths() {
+  return umkm.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+const rekomendasi = umkm.filter((item) => item.slug !== product.slug).slice(0, 3);
+const harga = new Intl.NumberFormat('id-ID', {
+  style: 'currency',
+  currency: 'IDR',
+  maximumFractionDigits: 0,
+}).format(product.hargaIndikatif);
+---
+
+<BaseLayout
+  title={`${product.nama} | Produk UMKM Sumber Agung`}
+  description={product.deskripsiSingkat}
+  productDetail
+>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Jejak halaman">
+      <a href="/">Beranda</a><span aria-hidden="true">›</span>
+      <a href="/umkm">UMKM</a><span aria-hidden="true">›</span>
+      <span aria-current="page">{product.nama}</span>
+    </nav>
+
+    <article class="product-detail">
+      <div class="product-detail__gallery">
+        <UmkmGallery namaProduk={product.nama} gambar={product.gambar} />
+      </div>
+      <div class="product-detail__summary">
+        <span class="category-badge">{product.kategori}</span>
+        <p><VerificationBadge status={product.statusVerifikasi} /></p>
+        <h1>{product.nama}</h1>
+        <p class="product-detail__seller">{product.namaUmkm}</p>
+        <div class="product-detail__facts">
+          <div class="product-detail__fact"><strong>Harga indikatif</strong><span>{harga}</span></div>
+          <div class="product-detail__fact"><strong>Ukuran kemasan</strong><span>{product.ukuran}</span></div>
+          <div class="product-detail__fact"><strong>Status stok</strong><span>{product.statusStok}</span></div>
+        </div>
+        <WhatsAppOrderButton
+          nomorWa={product.nomorWa}
+          namaProduk={product.nama}
+          namaUmkm={product.namaUmkm}
+          label="Tanya ketersediaan via WhatsApp"
+          class="whatsapp-button--desktop"
+        />
+        <div class="detail-panel">
+          <h2>Cerita produk</h2>
+          <p>{product.deskripsiLengkap}</p>
+        </div>
+        <div class="detail-panel">
+          <h2>Komposisi &amp; informasi</h2>
+          <p><strong>Komposisi:</strong> {product.komposisi}</p>
+          <p>Komposisi dan informasi produk masih berupa contoh. Mohon konfirmasi kepada pelaku usaha sebelum digunakan.</p>
+        </div>
+        <div class="detail-panel">
+          <h2>Area usaha</h2>
+          <p>{product.alamat}</p>
+          <a class="maps-button" href={product.linkMaps} target="_blank" rel="noopener noreferrer">
+            Buka Lokasi di Google Maps
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  {rekomendasi.length > 0 && (
+    <section class="content-section content-section--soft">
+      <div class="page-shell">
+        <div class="section-heading">
+          <p class="page-eyebrow">Lihat juga</p>
+          <h2>Produk UMKM lainnya</h2>
+        </div>
+        <div class="product-grid">
+          {rekomendasi.map((item) => <ProductCard product={item} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <div class="sticky-product-action" aria-label="Aksi pesan produk">
+    <div class="sticky-product-action__price">
+      <small>Harga indikatif</small>
+      <strong>{harga}</strong>
+    </div>
+    <WhatsAppOrderButton
+      nomorWa={product.nomorWa}
+      namaProduk={product.nama}
+      namaUmkm={product.namaUmkm}
+      label="Pesan via WhatsApp"
+    />
+  </div>
+</BaseLayout>
