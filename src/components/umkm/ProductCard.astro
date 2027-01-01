@@ -1,0 +1,43 @@
+---
+import PlaceholderImage from '../common/PlaceholderImage.astro';
+
+interface Props {
+  product: {
+    slug: string;
+    nama: string;
+    kategori: string;
+    namaUmkm: string;
+    hargaIndikatif: number;
+    ukuran: string;
+    statusStok: string;
+    deskripsiSingkat: string;
+    statusVerifikasi: string;
+    gambar: string;
+  };
+}
+
+const { product } = Astro.props;
+const formattedPrice = new Intl.NumberFormat('id-ID', {
+  style: 'currency',
+  currency: 'IDR',
+  maximumFractionDigits: 0,
+}).format(product.hargaIndikatif);
+---
+
+<article class="product-card">
+  <a class="product-card__image-link" href={`#produk-${product.slug}`} aria-label={`Lihat ${product.nama}`}>
+    <PlaceholderImage src={product.gambar} alt={`Slot Foto Kemasan DKV (1:1) — ${product.nama}`} />
+    <span class="sample-tag">[DATA CONTOH]</span>
+  </a>
+  <div class="product-card__body">
+    <div class="card-meta"><span>{product.kategori}</span><span>{product.ukuran}</span></div>
+    <h3 id={`produk-${product.slug}`}>{product.nama}</h3>
+    <p>{product.deskripsiSingkat}</p>
+    <div class="product-card__seller">{product.namaUmkm}</div>
+    <div class="product-card__footer">
+      <strong>{formattedPrice}</strong>
+      <span>{product.statusStok}</span>
+    </div>
+    <small class="verification-note">{product.statusVerifikasi}</small>
+  </div>
+</article>
